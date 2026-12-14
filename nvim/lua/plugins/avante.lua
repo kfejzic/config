@@ -14,6 +14,8 @@ return {
 	opts = {
 		provider = "codex",
 		mode = "agentic",
+		-- ACP agents supply their available models at session startup.
+		-- Use <leader>aM or :Avante acp models; no static model list is needed.
 		acp_providers = {
 			["codex"] = {
 				command = "/opt/homebrew/bin/codex-acp",
@@ -46,8 +48,9 @@ return {
 	config = function(_, opts)
 		require("avante").setup(opts)
 
-		-- Override default <leader>aa to clarify it uses Codex
+		-- Select Codex explicitly, matching the Claude and Kimi shortcuts below.
 		vim.keymap.set({ "n", "v" }, "<leader>aa", function()
+			require("avante.api").switch_provider("codex")
 			require("avante.api").ask()
 		end, { desc = "Avante Ask (Codex)" })
 

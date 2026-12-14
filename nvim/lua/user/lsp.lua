@@ -3,6 +3,13 @@ local M = {}
 local _border = "rounded"
 
 function M.get_handlers()
+	-- Since 0.11, hover and signature help use the floating-window options
+	-- directly. The legacy vim.lsp.with helper was removed in 0.13.
+	if vim.fn.has("nvim-0.11") == 1 then
+		vim.o.winborder = _border
+		return {}
+	end
+
 	local handlers = {
 		["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
 			border = _border,
